@@ -15,3 +15,10 @@ sudo apt install subfinder
 
 ```bash
 subfinder -d example.com
+
+
+## 2. Nmap
+
+- **Categoría:** Reconocimiento y escaneo de redes.
+- **Función:** Descubrimiento de hosts, escaneo de puertos y detección de servicios y versiones.
+- **Tipo:** Enumeracion activa.
