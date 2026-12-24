@@ -15,6 +15,7 @@ sudo apt install subfinder
 
 ```bash
 subfinder -d example.com
+```
 
 ---
 ## 2. Nmap
