@@ -66,13 +66,11 @@ Envía cuatro paquetes para comprobar si existe comunicación con Metasploitable
 
 ## 4. Identificar los equipos activos
 
-Desde Kali Linux:
-
 ```bash
 nmap -sn RANGO_DE_RED
 ```
 
-Descubre los hosts activos dentro del rango indicado (por ejemplo, `192.168.56.0/24`).
+Descubre los hosts activos dentro del rango (por ejemplo, `192.168.56.0/24`).
 
 ## 5. Escanear puertos
 
@@ -87,3 +85,38 @@ Identifica los puertos TCP abiertos (por defecto revisa los 1000 más comunes).
 ```bash
 nmap -sV DIRECCION_IP_METASPLOITABLE
 ```
+
+Intenta identificar los servicios y sus versiones.
+
+## 7. Identificar el sistema operativo
+
+```bash
+sudo nmap -O DIRECCION_IP_METASPLOITABLE
+```
+
+Intenta detectar el sistema operativo del objetivo.
+
+## 8. Otros comandos de Nmap
+
+Sustituye `IP` por la dirección de Metasploitable.
+
+| Comando | Para qué sirve |
+|---|---|
+| `nmap -p- IP` | Escanear todos los puertos TCP |
+| `nmap -p 21,22,80 IP` | Escanear puertos concretos |
+| `nmap -sC IP` | Ejecutar los scripts básicos |
+| `sudo nmap -sS IP` | Escaneo SYN, sin completar la conexión |
+| `sudo nmap -sU --top-ports 20 IP` | Revisar los 20 puertos UDP más comunes |
+| `nmap -Pn IP` | Escanear aunque no responda al descubrimiento |
+| `nmap -sV --reason IP` | Ver por qué se asigna cada estado |
+| `nmap -sV -oA evidencia_01 IP` | Guardar los resultados en tres formatos |
+
+## 9. Verificar la integridad de los resultados
+
+```bash
+sha256sum evidencia_01.* > hashes.txt
+```
+
+---
+
+> **Nota:** ejecuta los escaneos únicamente en máquinas propias o entornos autorizados.
