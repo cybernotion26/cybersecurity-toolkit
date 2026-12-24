@@ -16,7 +16,7 @@ sudo apt install subfinder
 ```bash
 subfinder -d example.com
 
-
+---
 ## 2. Nmap
 
 - **Categoría:** Reconocimiento y escaneo de redes.
